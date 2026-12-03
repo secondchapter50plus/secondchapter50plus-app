@@ -18,26 +18,28 @@ button{cursor:pointer;font:inherit}
 .intro{text-align:center;margin-bottom:25px}
 .intro h1{color:#315b45;font-size:28px}
 .intro p{color:#758278}
-.panel{background:white;border-radius:20px;padding:25px;box-shadow:0 5px 25px #263b3010}
-.avatar{text-align:center;margin-bottom:25px}
-.avatar-circle{width:105px;height:105px;background:#e5ecdf;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:45px}
-.avatar p{font-size:13px;color:#758278}
-label{display:block;font-weight:bold;margin:17px 0 6px}
-input,select,textarea{
-width:100%;padding:12px;border:1px solid #dce3da;
-border-radius:10px;background:#fcfcf9;color:#293d30;font:inherit
-}
+.panel{background:white;border-radius:20px;padding:25px;box-shadow:0 5px 25px #263b3010;margin-bottom:20px}
+h2{font-size:19px;color:#315b45}
+label{display:block;font-weight:bold;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #dce3da;border-radius:10px;background:#fcfcf9;color:#293d30;font:inherit}
 textarea{min-height:100px;resize:vertical}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .roles,.interests{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .role,.interest{border:1px solid #dce3da;border-radius:12px;padding:12px;text-align:center;background:#fafbf7}
 .role input,.interest input{width:auto;margin:0 4px}
 .role label,.interest label{display:inline;font-size:13px;margin:0;font-weight:normal}
-.note{background:#eaf0e5;border-radius:12px;padding:13px;font-size:13px;margin-top:20px}
-.action{background:#315b45;color:white;border:0;border-radius:25px;padding:12px 25px;width:100%;margin-top:22px}
-.preview{display:none;background:#eaf0e5;border-radius:16px;padding:20px;margin-top:20px}
-.preview h3{color:#315b45}
+.action{background:#315b45;color:white;border:0;border-radius:25px;padding:12px 25px;width:100%;margin-top:18px}
+.secondary{background:#eaf0e5;color:#315b45;border:0;border-radius:25px;padding:10px 20px;width:100%;margin-top:10px}
+.note{background:#eaf0e5;border-radius:12px;padding:13px;font-size:13px;margin-top:18px}
+.status{padding:12px;border-radius:10px;margin:12px 0;font-size:14px;display:none;overflow-wrap:anywhere}
+.ok{display:block;background:#e6f3e7;color:#245b35}
+.err{display:block;background:#fbe9e7;color:#9b3028}
+.preview{display:none;background:#eaf0e5;border-radius:16px;padding:20px;margin-top:20px;overflow-wrap:anywhere}
+.avatar{text-align:center;margin-bottom:20px}
+.avatar-circle{width:90px;height:90px;background:#e5ecdf;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:40px}
 footer{text-align:center;color:#758278;padding:25px;font-size:12px}
+#accountPanel{display:none}
+#profilePanel{display:none}
 @media(max-width:550px){.grid{grid-template-columns:1fr}.roles,.interests{grid-template-columns:1fr 1fr}.panel{padding:18px}}
 </style>
 </head>
@@ -52,32 +54,63 @@ footer{text-align:center;color:#758278;padding:25px;font-size:12px}
 <main class="container">
 <div class="intro">
 <h1 data-fa="پروفایل شخصی من" data-en="My Personal Profile">پروفایل شخصی من</h1>
-<p data-fa="خودت را معرفی کن؛ شاید دوستی تازه در انتظارت باشد." data-en="Introduce yourself. A new friendship may be waiting.">خودت را معرفی کن؛ شاید دوستی تازه در انتظارت باشد.</p>
+<p data-fa="خودت را معرفی کن؛ شاید دوستی تازه در انتظارت باشد."
+data-en="Introduce yourself. A new friendship may be waiting.">
+خودت را معرفی کن؛ شاید دوستی تازه در انتظارت باشد.
+</p>
 </div>
 
-<div class="panel">
+<section class="panel" id="authPanel">
+<h2 data-fa="حساب کاربری" data-en="Your Account">حساب کاربری</h2>
+
+<label data-fa="ایمیل" data-en="Email">ایمیل</label>
+<input id="email" type="email" autocomplete="email" required placeholder="name@example.com">
+
+<label data-fa="رمز عبور" data-en="Password">رمز عبور</label>
+<input id="password" type="password" autocomplete="current-password" required minlength="6">
+
+<button class="action" onclick="signUp()" data-fa="ایجاد حساب کاربری" data-en="Create Account">ایجاد حساب کاربری</button>
+<button class="secondary" onclick="signIn()" data-fa="ورود به حساب" data-en="Sign In">ورود به حساب</button>
+
+<div id="authStatus" class="status" role="status"></div>
+
+<div class="note" data-fa="برای ساخت حساب، ایمیل معتبر و رمز عبور حداقل ۶ کاراکتری وارد کن. اگر تأیید ایمیل فعال باشد، باید ابتدا ایمیلت را تأیید کنی."
+data-en="Enter a valid email and a password of at least 6 characters. If email confirmation is enabled, verify your email first.">
+برای ساخت حساب، ایمیل معتبر و رمز عبور حداقل ۶ کاراکتری وارد کن. اگر تأیید ایمیل فعال باشد، باید ابتدا ایمیلت را تأیید کنی.
+</div>
+</section>
+
+<section class="panel" id="accountPanel">
+<p id="signedInEmail"></p>
+<button class="secondary" onclick="signOut()" data-fa="خروج از حساب" data-en="Sign Out">خروج از حساب</button>
+</section>
+
+<section class="panel" id="profilePanel">
 <div class="avatar">
 <div class="avatar-circle">🌿</div>
-<p data-fa="عکس پروفایل در مرحله بعد اضافه می‌شود" data-en="Profile photo upload will be added later">عکس پروفایل در مرحله بعد اضافه می‌شود</p>
+<p data-fa="عکس پروفایل در مرحله بعد اضافه می‌شود"
+data-en="Profile photo will be added later">
+عکس پروفایل در مرحله بعد اضافه می‌شود
+</p>
 </div>
 
 <form id="profileForm">
 <div class="grid">
 <div>
 <label data-fa="نام و نام خانوادگی" data-en="Full Name">نام و نام خانوادگی</label>
-<input id="name" required placeholder="نام شما">
+<input id="name" required maxlength="100">
 </div>
 <div>
 <label data-fa="کشور محل زندگی" data-en="Country">کشور محل زندگی</label>
-<input id="country" placeholder="مثلاً ایران">
+<input id="country" maxlength="100">
 </div>
 </div>
 
 <label data-fa="نوع حضور در جامعه" data-en="Community Role">نوع حضور در جامعه</label>
 <div class="roles">
-<div class="role"><input type="radio" name="role" value="عضو" checked><label data-fa="عضو" data-en="Member">عضو</label></div>
-<div class="role"><input type="radio" name="role" value="مهمان"><label data-fa="مهمان" data-en="Guest">مهمان</label></div>
-<div class="role"><input type="radio" name="role" value="داوطلب"><label data-fa="داوطلب" data-en="Volunteer">داوطلب</label></div>
+<div class="role"><input type="radio" name="role" value="member" checked><label data-fa="عضو" data-en="Member">عضو</label></div>
+<div class="role"><input type="radio" name="role" value="guest"><label data-fa="مهمان" data-en="Guest">مهمان</label></div>
+<div class="role"><input type="radio" name="role" value="volunteer"><label data-fa="داوطلب" data-en="Volunteer">داوطلب</label></div>
 </div>
 
 <label data-fa="علایق من" data-en="My Interests">علایق من</label>
@@ -91,17 +124,15 @@ footer{text-align:center;color:#758278;padding:25px;font-size:12px}
 </div>
 
 <label data-fa="مهارت‌ها و تجربیات من" data-en="My Skills & Experience">مهارت‌ها و تجربیات من</label>
-<textarea id="skills" placeholder="چه مهارت‌ها یا تجربه‌هایی داری؟"></textarea>
+<textarea id="skills" maxlength="3000"></textarea>
 
 <label data-fa="درباره من" data-en="About Me">درباره من</label>
-<textarea id="about" placeholder="کمی درباره خودت بنویس..."></textarea>
+<textarea id="about" maxlength="3000"></textarea>
 
-<div class="note" data-fa="🌱 این صفحه فعلاً برای تکمیل و پیش‌نمایش پروفایل است. ذخیره امن اطلاعات و ساخت حساب کاربری را پس از اتصال پایگاه داده فعال می‌کنیم." data-en="🌱 This page currently provides a profile preview. Secure account creation and data storage will be enabled after database integration.">
-🌱 این صفحه فعلاً برای تکمیل و پیش‌نمایش پروفایل است. ذخیره امن اطلاعات و ساخت حساب کاربری را پس از اتصال پایگاه داده فعال می‌کنیم.
-</div>
-
-<button class="action" type="button" onclick="previewProfile()" data-fa="مشاهده پیش‌نمایش پروفایل" data-en="Preview My Profile">مشاهده پیش‌نمایش پروفایل</button>
+<button class="action" type="submit" data-fa="ذخیره پروفایل" data-en="Save Profile">ذخیره پروفایل</button>
 </form>
+
+<div id="profileStatus" class="status" role="status"></div>
 
 <div class="preview" id="preview">
 <h3 id="previewName"></h3>
@@ -111,40 +142,279 @@ footer{text-align:center;color:#758278;padding:25px;font-size:12px}
 <p id="previewSkills"></p>
 <p id="previewAbout"></p>
 </div>
-</div>
+</section>
 </main>
 
 <footer>© 2026 Second Chapter 50 Plus</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-let lang='fa';
+const SUPABASE_URL = "https://yuhxdwigpzwxkhdggqgc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_uqObaO8-wHzqUfYQRPClmw_W9mC8LKv";
 
-function toggleLang(){
-lang=lang==='fa'?'en':'fa';
-document.documentElement.lang=lang;
-document.documentElement.dir=lang==='fa'?'rtl':'ltr';
-document.getElementById('langBtn').textContent=lang==='fa'?'EN':'FA';
-document.querySelectorAll('[data-fa]').forEach(el=>{
-el.textContent=el.getAttribute('data-'+lang);
+let lang = "fa";
+let currentUser = null;
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+function message(id, text, type) {
+  const box = document.getElementById(id);
+  box.textContent = text;
+  box.className = "status " + type;
+}
+
+function clearMessage(id) {
+  const box = document.getElementById(id);
+  box.textContent = "";
+  box.className = "status";
+}
+
+function t(fa, en) {
+  return lang === "fa" ? fa : en;
+}
+
+function toggleLang() {
+  lang = lang === "fa" ? "en" : "fa";
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+  document.getElementById("langBtn").textContent = lang === "fa" ? "EN" : "FA";
+
+  document.querySelectorAll("[data-fa]").forEach(el => {
+    el.textContent = el.getAttribute("data-" + lang);
+  });
+
+  document.getElementById("email").placeholder = "name@example.com";
+  document.getElementById("name").placeholder =
+    t("نام شما", "Your name");
+  document.getElementById("country").placeholder =
+    t("مثلاً ایران", "For example, Iran");
+  document.getElementById("skills").placeholder =
+    t("چه مهارت‌ها یا تجربه‌هایی داری؟", "What skills or experience do you have?");
+  document.getElementById("about").placeholder =
+    t("کمی درباره خودت بنویس...", "Tell us a little about yourself...");
+}
+
+function showAccount(user) {
+  currentUser = user;
+  document.getElementById("authPanel").style.display = "none";
+  document.getElementById("accountPanel").style.display = "block";
+  document.getElementById("profilePanel").style.display = "block";
+  document.getElementById("signedInEmail").textContent =
+    t("وارد شده با: ", "Signed in as: ") + user.email;
+}
+
+function showLoggedOut() {
+  currentUser = null;
+  document.getElementById("authPanel").style.display = "block";
+  document.getElementById("accountPanel").style.display = "none";
+  document.getElementById("profilePanel").style.display = "none";
+  document.getElementById("preview").style.display = "none";
+}
+
+async function signUp() {
+  clearMessage("authStatus");
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || password.length < 6) {
+    message("authStatus",
+      t("ایمیل معتبر و رمز عبور حداقل ۶ کاراکتری وارد کن.",
+        "Enter a valid email and a password of at least 6 characters."),
+      "err");
+    return;
+  }
+
+  try {
+    const { data, error } = await db.auth.signUp({ email, password });
+    if (error) throw error;
+
+    if (data.session && data.user) {
+      showAccount(data.user);
+      await loadProfile();
+      message("authStatus",
+        t("حساب ساخته شد. حالا پروفایلت را تکمیل کن.",
+          "Account created. You can now complete your profile."),
+        "ok");
+    } else {
+      message("authStatus",
+        t("ثبت‌نام انجام شد. ایمیلت را بررسی و در صورت دریافت لینک، آن را تأیید کن. سپس با ایمیل و رمز عبور وارد شو.",
+          "Sign-up started. Check your email and confirm it if requested, then sign in with your email and password."),
+        "ok");
+    }
+  } catch (error) {
+    message("authStatus", error.message, "err");
+  }
+}
+
+async function signIn() {
+  clearMessage("authStatus");
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    message("authStatus",
+      t("ایمیل و رمز عبور را وارد کن.", "Enter your email and password."),
+      "err");
+    return;
+  }
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+
+    showAccount(data.user);
+    await loadProfile();
+    message("authStatus",
+      t("با موفقیت وارد شدی.", "You are signed in successfully."),
+      "ok");
+  } catch (error) {
+    message("authStatus", error.message, "err");
+  }
+}
+
+async function signOut() {
+  const { error } = await db.auth.signOut();
+  if (error) {
+    message("profileStatus", error.message, "err");
+    return;
+  }
+  showLoggedOut();
+  message("authStatus",
+    t("از حساب خارج شدی.", "You have signed out."),
+    "ok");
+}
+
+function getRoleLabel(role) {
+  const labels = {
+    member: t("عضو", "Member"),
+    guest: t("مهمان", "Guest"),
+    volunteer: t("داوطلب", "Volunteer")
+  };
+  return labels[role] || role;
+}
+
+async function loadProfile() {
+  if (!currentUser) return;
+
+  try {
+    const { data, error } = await db
+      .from("profiles")
+      .select("*")
+      .eq("id", currentUser.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data) return;
+
+    document.getElementById("name").value = data.name || "";
+    document.getElementById("country").value = data.country || "";
+    document.getElementById("skills").value = data.skills || "";
+    document.getElementById("about").value = data.about || "";
+
+    document.querySelectorAll('input[name="role"]').forEach(input => {
+      input.checked = input.value === data.role;
+    });
+
+    document.querySelectorAll(".interest input").forEach(input => {
+      input.checked = (data.interests || []).includes(input.value);
+    });
+
+    renderPreview(data);
+  } catch (error) {
+    message("profileStatus", error.message, "err");
+  }
+}
+
+function renderPreview(data) {
+  document.getElementById("previewName").textContent = data.name || "";
+  document.getElementById("previewCountry").textContent =
+    data.country ? t("کشور: ", "Country: ") + data.country : "";
+  document.getElementById("previewRole").textContent =
+    t("نوع حضور: ", "Role: ") + getRoleLabel(data.role);
+  document.getElementById("previewInterests").textContent =
+    t("علایق: ", "Interests: ") + (data.interests || []).join("، ");
+  document.getElementById("previewSkills").textContent =
+    data.skills ? t("مهارت‌ها: ", "Skills: ") + data.skills : "";
+  document.getElementById("previewAbout").textContent =
+    data.about ? t("درباره من: ", "About me: ") + data.about : "";
+  document.getElementById("preview").style.display = "block";
+}
+
+document.getElementById("profileForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearMessage("profileStatus");
+
+  if (!currentUser) {
+    message("profileStatus",
+      t("ابتدا وارد حساب کاربری شو.", "Please sign in first."),
+      "err");
+    return;
+  }
+
+  const name = document.getElementById("name").value.trim();
+  if (!name) {
+    message("profileStatus",
+      t("نام و نام خانوادگی را وارد کن.", "Please enter your full name."),
+      "err");
+    return;
+  }
+
+  const profile = {
+    id: currentUser.id,
+    name,
+    country: document.getElementById("country").value.trim(),
+    role: document.querySelector('input[name="role"]:checked').value,
+    interests: [...document.querySelectorAll(".interest input:checked")].map(x => x.value),
+    skills: document.getElementById("skills").value.trim(),
+    about: document.getElementById("about").value.trim(),
+    updated_at: new Date().toISOString()
+  };
+
+  try {
+    const { error } = await db
+      .from("profiles")
+      .upsert(profile, { onConflict: "id" });
+
+    if (error) throw error;
+
+    renderPreview(profile);
+    message("profileStatus",
+      t("پروفایل با موفقیت در حساب کاربری‌ات ذخیره شد.",
+        "Your profile has been saved successfully."),
+      "ok");
+  } catch (error) {
+    message("profileStatus", error.message, "err");
+  }
 });
+
+async function initialize() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    message("authStatus", error.message, "err");
+    return;
+  }
+
+  if (data.session?.user) {
+    showAccount(data.session.user);
+    await loadProfile();
+  } else {
+    showLoggedOut();
+  }
+
+  db.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_OUT") {
+      showLoggedOut();
+    } else if (session?.user) {
+      showAccount(session.user);
+    }
+  });
 }
 
-function previewProfile(){
-const name=document.getElementById('name').value.trim();
-if(!name){
-alert(lang==='fa'?'لطفاً نام خود را وارد کنید.':'Please enter your name.');
-return;
-}
-const role=document.querySelector('input[name="role"]:checked').value;
-const interests=[...document.querySelectorAll('.interest input:checked')].map(x=>x.value).join('، ');
-document.getElementById('previewName').textContent=name;
-document.getElementById('previewCountry').textContent=document.getElementById('country').value;
-document.getElementById('previewRole').textContent=role;
-document.getElementById('previewInterests').textContent=interests;
-document.getElementById('previewSkills').textContent=document.getElementById('skills').value;
-document.getElementById('previewAbout').textContent=document.getElementById('about').value;
-document.getElementById('preview').style.display='block';
-}
+initialize();
 </script>
 </body>
 </html>
