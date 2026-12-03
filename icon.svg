@@ -1,0 +1,11 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110" fill="#f5f4ec"/>
+  <circle cx="256" cy="230" r="155" fill="#e5ecdf"/>
+  <path d="M256 390V220" stroke="#315b45" stroke-width="20" stroke-linecap="round"/>
+  <path d="M256 265C150 255 125 175 145 105C240 110 290 165 256 265Z" fill="#527b5d"/>
+  <path d="M256 220C260 125 330 75 405 85C410 175 355 235 256 220Z" fill="#315b45"/>
+  <path d="M256 390C220 355 185 345 150 350" stroke="#315b45" stroke-width="13" fill="none" stroke-linecap="round"/>
+  <path d="M256 390C295 355 330 345 365 350" stroke="#315b45" stroke-width="13" fill="none" stroke-linecap="round"/>
+  <text x="256" y="445" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="35" fill="#315b45">50 PLUS</text>
+</svg>
