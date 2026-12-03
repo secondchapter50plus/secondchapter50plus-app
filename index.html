@@ -5,6 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#315b45">
+  <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="description" content="Second Chapter 50 Plus - A new chapter of independent living, friendship, learning and shared experiences.">
 <title>Second Chapter 50 Plus | فصل دوم زندگی</title>
 
@@ -265,5 +267,13 @@ function showToast(message){
 }
 </script>
 
-</body>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("App is ready"))
+      .catch(error => console.error("Service Worker Error:", error));
+  });
+}
+</script></body>
 </html>
