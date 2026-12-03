@@ -1,0 +1,22 @@
+
+{
+  "name": "Second Chapter 50 Plus",
+  "short_name": "Second Chapter",
+  "description": "A community for independent living, friendship, learning and new experiences after 50.",
+  "lang": "fa",
+  "dir": "auto",
+  "start_url": "/secondchapter50plus-app/",
+  "scope": "/secondchapter50plus-app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f4ec",
+  "theme_color": "#315b45",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
