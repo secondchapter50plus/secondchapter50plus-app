@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#315b45">
+<meta name="description" content="Second Chapter 50 Plus - A new chapter of independent living, friendship, learning and shared experiences.">
+<title>Second Chapter 50 Plus | فصل دوم زندگی</title>
+
+<style>
+:root {
+  --green:#315b45;
+  --green2:#527b5d;
+  --sage:#a9bea2;
+  --cream:#f5f4ec;
+  --white:#fff;
+  --text:#283a30;
+  --muted:#758278;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.9;
+}
+button,a{font:inherit}
+button{cursor:pointer}
+header{
+  background:var(--green);
+  color:white;
+  padding:15px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand{font-size:20px;font-weight:bold}
+.brand small{display:block;font-size:10px;letter-spacing:2px;color:#d4e4d3}
+.header-actions{display:flex;gap:8px;align-items:center}
+.header-actions button{
+  background:transparent;color:white;
+  border:1px solid #ffffff70;
+  padding:7px 12px;border-radius:20px;
+}
+.hero{
+  min-height:440px;
+  padding:55px 8%;
+  display:flex;
+  align-items:center;
+  background:
+  linear-gradient(90deg,rgba(24,52,36,.88),rgba(24,52,36,.35)),
+  url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600') center/cover;
+  color:white;
+}
+.hero-content{max-width:620px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.5;margin:0 0 15px}
+.hero p{font-size:17px;max-width:540px}
+.btn{
+  display:inline-block;
+  background:#dce9d5;color:#294a36;
+  padding:11px 24px;border:0;border-radius:25px;
+  font-weight:bold;text-decoration:none;margin-top:12px;
+}
+.btn.secondary{
+  background:transparent;color:white;
+  border:1px solid white;margin-inline-start:8px;
+}
+section{padding:55px 7%;max-width:1250px;margin:auto}
+.section-title{text-align:center;margin-bottom:32px}
+.section-title h2{color:var(--green);font-size:28px;margin-bottom:5px}
+.section-title p{color:var(--muted);margin:0}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:18px;
+}
+.card{
+  background:white;padding:25px 20px;
+  border-radius:18px;box-shadow:0 5px 20px #263b3010;
+  transition:.2s;
+}
+.card:hover{transform:translateY(-4px)}
+.card .emoji{font-size:32px}
+.card h3{color:var(--green);margin:8px 0}
+.card p{color:var(--muted);font-size:14px}
+.community{
+  background:#e7eddf;
+  border-radius:25px;padding:35px;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:25px;
+}
+.community img{width:100%;height:260px;object-fit:cover;border-radius:18px}
+.community h2{color:var(--green)}
+.join{
+  background:var(--green);color:white;
+  text-align:center;border-radius:22px;padding:40px 20px;
+}
+.join h2{font-size:28px}
+.join p{color:#e0e9df}
+footer{
+  background:#223d2d;color:white;
+  padding:35px 7%;text-align:center;
+}
+footer a{color:#d8e9d3;text-decoration:none}
+footer .links{display:flex;justify-content:center;flex-wrap:wrap;gap:20px}
+.menu{display:flex;gap:18px;align-items:center}
+.menu a{color:white;text-decoration:none;font-size:14px}
+.mobile-menu{display:none}
+[hidden]{display:none!important}
+#toast{
+  position:fixed;bottom:20px;left:50%;
+  transform:translateX(-50%);
+  background:#263e30;color:white;padding:12px 20px;
+  border-radius:25px;z-index:10;
+}
+@media(max-width:700px){
+  header{padding:13px 5%}
+  .brand{font-size:16px}
+  .menu{display:none}
+  .mobile-menu{display:block}
+  .hero{min-height:430px;padding:40px 7%}
+  .community{grid-template-columns:1fr;padding:22px}
+  section{padding:40px 6%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    Second Chapter
+    <small>50 PLUS COMMUNITY</small>
+  </div>
+  <nav class="menu">
+    <a href="#home" data-fa="خانه" data-en="Home">خانه</a>
+    <a href="#community" data-fa="جامعه ما" data-en="Our Community">جامعه ما</a>
+    <a href="#activities" data-fa="فعالیت‌ها" data-en="Activities">فعالیت‌ها</a>
+    <a href="#learning" data-fa="یادگیری" data-en="Learning">یادگیری</a>
+    <a href="#contact" data-fa="ارتباط" data-en="Contact">ارتباط</a>
+  </nav>
+  <div class="header-actions">
+    <button onclick="toggleLanguage()" id="language">EN</button>
+    <button class="mobile-menu" onclick="showToast(currentLang==='fa'?'برای استفاده از بخش‌ها از منوی پایین صفحه استفاده کنید.':'Use the sections below to explore.')">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1 data-fa="فصل تازه‌ای از زندگی آغاز می‌شود..." data-en="A New Chapter of Life Begins...">فصل تازه‌ای از زندگی آغاز می‌شود...</h1>
+    <p data-fa="زندگی مستقل، دوستی، یادگیری و تجربه‌های تازه؛ جایی برای ساختن روزهایی پر از معنا، نشاط و ارتباط." data-en="Independent living, friendship, learning and new experiences. A place to create meaningful, joyful and connected days.">زندگی مستقل، دوستی، یادگیری و تجربه‌های تازه؛ جایی برای ساختن روزهایی پر از معنا، نشاط و ارتباط.</p>
+    <a href="#community" class="btn" data-fa="با جامعه ما آشنا شوید" data-en="Discover Our Community">با جامعه ما آشنا شوید</a>
+    <a href="#join" class="btn secondary" data-fa="به ما بپیوندید" data-en="Join Us">به ما بپیوندید</a>
+  </div>
+</section>
+
+<section id="community">
+  <div class="community">
+    <div>
+      <h2 data-fa="زندگی مستقل، در کنار یکدیگر" data-en="Independent Living, Together">زندگی مستقل، در کنار یکدیگر</h2>
+      <p data-fa="ما به ساخت جامعه‌ای فکر می‌کنیم که در آن افراد بالای ۵۰ سال در خانه‌های مستقل خود زندگی کنند، اما هیچ‌کس احساس تنهایی نکند. جامعه‌ای سرشار از دوستی، احترام، امنیت، طبیعت و فرصت‌های تازه." data-en="We envision a community where people over 50 live independently in their own homes, while no one has to feel alone. A community built on friendship, respect, security, nature and new opportunities.">ما به ساخت جامعه‌ای فکر می‌کنیم که در آن افراد بالای ۵۰ سال در خانه‌های مستقل خود زندگی کنند، اما هیچ‌کس احساس تنهایی نکند. جامعه‌ای سرشار از دوستی، احترام، امنیت، طبیعت و فرصت‌های تازه.</p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=900" alt="Green garden and community homes">
+  </div>
+</section>
+
+<section id="activities">
+  <div class="section-title">
+    <h2 data-fa="زندگی پر از تجربه" data-en="A Life Full of Experiences">زندگی پر از تجربه</h2>
+    <p data-fa="هر روز فرصتی برای کشف چیزی تازه است." data-en="Every day is an opportunity to discover something new.">هر روز فرصتی برای کشف چیزی تازه است.</p>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <div class="emoji">🏡</div>
+      <h3 data-fa="زندگی مستقل" data-en="Independent Living">زندگی مستقل</h3>
+      <p data-fa="خانه‌های شخصی، فضای سبز و محیطی امن و دوستانه." data-en="Private homes, green spaces and a safe, friendly environment.">خانه‌های شخصی، فضای سبز و محیطی امن و دوستانه.</p>
+    </article>
+    <article class="card">
+      <div class="emoji">🚶</div>
+      <h3 data-fa="ورزش و طبیعت" data-en="Nature & Wellness">ورزش و طبیعت</h3>
+      <p data-fa="پیاده‌روی، فعالیت‌های گروهی و لذت بردن از طبیعت." data-en="Walking, group activities and enjoying nature.">پیاده‌روی، فعالیت‌های گروهی و لذت بردن از طبیعت.</p>
+    </article>
+    <article class="card">
+      <div class="emoji">✈️</div>
+      <h3 data-fa="سفر و گردش" data-en="Travel & Discovery">سفر و گردش</h3>
+      <p data-fa="سفرهای گروهی، کشف مکان‌های تازه و ساخت خاطرات مشترک." data-en="Group trips, discovering new places and creating shared memories.">سفرهای گروهی، کشف مکان‌های تازه و ساخت خاطرات مشترک.</p>
+    </article>
+    <article class="card">
+      <div class="emoji">🤝</div>
+      <h3 data-fa="دوستی و همراهی" data-en="Friendship & Connection">دوستی و همراهی</h3>
+      <p data-fa="ارتباط میان نسل‌ها، فرهنگ‌ها و انسان‌های مختلف." data-en="Connections across generations and cultures.">ارتباط میان نسل‌ها، فرهنگ‌ها و انسان‌های مختلف.</p>
+    </article>
+  </div>
+</section>
+
+<section id="learning">
+  <div class="section-title">
+    <h2 data-fa="یادگیری و انتقال مهارت‌ها" data-en="Learning & Sharing Skills">یادگیری و انتقال مهارت‌ها</h2>
+    <p data-fa="دانش و تجربه با به اشتراک گذاشتن ارزشمندتر می‌شوند." data-en="Knowledge and experience become more valuable when shared.">دانش و تجربه با به اشتراک گذاشتن ارزشمندتر می‌شوند.</p>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <div class="emoji">🤖</div>
+      <h3 data-fa="هوش مصنوعی و فناوری" data-en="AI & Technology">هوش مصنوعی و فناوری</h3>
+      <p data-fa="یادگیری ابزارهای نوین و مهارت‌های دیجیتال." data-en="Learning modern tools and digital skills.">یادگیری ابزارهای نوین و مهارت‌های دیجیتال.</p>
+    </article>
+    <article class="card">
+      <div class="emoji">🌱</div>
+      <h3 data-fa="کشاورزی و باغبانی" data-en="Farming & Gardening">کشاورزی و باغبانی</h3>
+      <p data-fa="کاشت، پرورش گیاهان و یادگیری از طبیعت." data-en="Growing plants and learning from nature.">کاشت، پرورش گیاهان و یادگیری از طبیعت.</p>
+    </article>
+    <article class="card">
+      <div class="emoji">🎨</div>
+      <h3 data-fa="هنر و خلاقیت" data-en="Art & Creativity">هنر و خلاقیت</h3>
+      <p data-fa="آموزش هنرها، ساختن و تجربه کردن." data-en="Art, creativity and hands-on experiences.">آموزش هنرها، ساختن و تجربه کردن.</p>
+    </article>
+  </div>
+</section>
+
+<section id="join">
+  <div class="join">
+    <h2 data-fa="جایی برای همه" data-en="A Place for Everyone">جایی برای همه</h2>
+    <p data-fa="عضو، مهمان یا داوطلب؛ شما هم می‌توانید بخشی از این مسیر باشید." data-en="Member, guest or volunteer — you can be part of this journey.">عضو، مهمان یا داوطلب؛ شما هم می‌توانید بخشی از این مسیر باشید.</p>
+    <button class="btn" onclick="showToast(currentLang==='fa'?'بخش ثبت‌نام در مرحله بعد فعال می‌شود.':'Registration will be available in the next phase.')" data-fa="به زودی ثبت‌نام کنید" data-en="Registration Coming Soon">به زودی ثبت‌نام کنید</button>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <h2>Second Chapter 50 Plus</h2>
+  <p data-fa="فصل دوم زندگی؛ فرصتی برای زندگی بهتر، مستقل‌تر و پربارتر." data-en="A new chapter for a better, more independent and meaningful life.">فصل دوم زندگی؛ فرصتی برای زندگی بهتر، مستقل‌تر و پربارتر.</p>
+  <div class="links">
+    <a href="mailto:secondchapter50pluse@gmail.com">Email</a>
+    <a href="https://t.me/NUJsIb9JvNIyNmI0" target="_blank">Telegram</a>
+    <a href="https://instagram.com/secondchapter.50" target="_blank">Instagram</a>
+  </div>
+  <p style="font-size:12px;color:#c5d5c8;margin-top:25px">© 2026 Second Chapter 50 Plus</p>
+</footer>
+
+<div id="toast" hidden></div>
+
+<script>
+let currentLang='fa';
+
+function toggleLanguage(){
+  currentLang=currentLang==='fa'?'en':'fa';
+  document.documentElement.lang=currentLang;
+  document.documentElement.dir=currentLang==='fa'?'rtl':'ltr';
+  document.getElementById('language').textContent=currentLang==='fa'?'EN':'FA';
+  document.querySelectorAll('[data-fa]').forEach(el=>{
+    el.textContent=el.getAttribute('data-'+currentLang);
+  });
+}
+
+function showToast(message){
+  const toast=document.getElementById('toast');
+  toast.textContent=message;
+  toast.hidden=false;
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>toast.hidden=true,3000);
+}
+</script>
+
+</body>
+</html>
