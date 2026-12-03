@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#315b45">
+<title>My Profile | Second Chapter 50 Plus</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ec;color:#293d30;font-family:Tahoma,Arial;line-height:1.9}
+header{background:#315b45;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:19px;font-weight:bold}
+.logo small{display:block;font-size:10px;letter-spacing:2px}
+button{cursor:pointer;font:inherit}
+.lang{background:transparent;color:white;border:1px solid white;border-radius:20px;padding:6px 15px}
+.container{max-width:760px;margin:30px auto;padding:0 16px}
+.intro{text-align:center;margin-bottom:25px}
+.intro h1{color:#315b45;font-size:28px}
+.intro p{color:#758278}
+.panel{background:white;border-radius:20px;padding:25px;box-shadow:0 5px 25px #263b3010}
+.avatar{text-align:center;margin-bottom:25px}
+.avatar-circle{width:105px;height:105px;background:#e5ecdf;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:45px}
+.avatar p{font-size:13px;color:#758278}
+label{display:block;font-weight:bold;margin:17px 0 6px}
+input,select,textarea{
+width:100%;padding:12px;border:1px solid #dce3da;
+border-radius:10px;background:#fcfcf9;color:#293d30;font:inherit
+}
+textarea{min-height:100px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.roles,.interests{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.role,.interest{border:1px solid #dce3da;border-radius:12px;padding:12px;text-align:center;background:#fafbf7}
+.role input,.interest input{width:auto;margin:0 4px}
+.role label,.interest label{display:inline;font-size:13px;margin:0;font-weight:normal}
+.note{background:#eaf0e5;border-radius:12px;padding:13px;font-size:13px;margin-top:20px}
+.action{background:#315b45;color:white;border:0;border-radius:25px;padding:12px 25px;width:100%;margin-top:22px}
+.preview{display:none;background:#eaf0e5;border-radius:16px;padding:20px;margin-top:20px}
+.preview h3{color:#315b45}
+footer{text-align:center;color:#758278;padding:25px;font-size:12px}
+@media(max-width:550px){.grid{grid-template-columns:1fr}.roles,.interests{grid-template-columns:1fr 1fr}.panel{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Second Chapter
+<small>50 PLUS COMMUNITY</small></div>
+<button class="lang" onclick="toggleLang()" id="langBtn">EN</button>
+</header>
+
+<main class="container">
+<div class="intro">
+<h1 data-fa="پروفایل شخصی من" data-en="My Personal Profile">پروفایل شخصی من</h1>
+<p data-fa="خودت را معرفی کن؛ شاید دوستی تازه در انتظارت باشد." data-en="Introduce yourself. A new friendship may be waiting.">خودت را معرفی کن؛ شاید دوستی تازه در انتظارت باشد.</p>
+</div>
+
+<div class="panel">
+<div class="avatar">
+<div class="avatar-circle">🌿</div>
+<p data-fa="عکس پروفایل در مرحله بعد اضافه می‌شود" data-en="Profile photo upload will be added later">عکس پروفایل در مرحله بعد اضافه می‌شود</p>
+</div>
+
+<form id="profileForm">
+<div class="grid">
+<div>
+<label data-fa="نام و نام خانوادگی" data-en="Full Name">نام و نام خانوادگی</label>
+<input id="name" required placeholder="نام شما">
+</div>
+<div>
+<label data-fa="کشور محل زندگی" data-en="Country">کشور محل زندگی</label>
+<input id="country" placeholder="مثلاً ایران">
+</div>
+</div>
+
+<label data-fa="نوع حضور در جامعه" data-en="Community Role">نوع حضور در جامعه</label>
+<div class="roles">
+<div class="role"><input type="radio" name="role" value="عضو" checked><label data-fa="عضو" data-en="Member">عضو</label></div>
+<div class="role"><input type="radio" name="role" value="مهمان"><label data-fa="مهمان" data-en="Guest">مهمان</label></div>
+<div class="role"><input type="radio" name="role" value="داوطلب"><label data-fa="داوطلب" data-en="Volunteer">داوطلب</label></div>
+</div>
+
+<label data-fa="علایق من" data-en="My Interests">علایق من</label>
+<div class="interests">
+<div class="interest"><input type="checkbox" value="طبیعت و باغبانی"><label data-fa="طبیعت و باغبانی" data-en="Nature & Gardening">طبیعت و باغبانی</label></div>
+<div class="interest"><input type="checkbox" value="سفر"><label data-fa="سفر" data-en="Travel">سفر</label></div>
+<div class="interest"><input type="checkbox" value="ورزش"><label data-fa="ورزش" data-en="Sports">ورزش</label></div>
+<div class="interest"><input type="checkbox" value="هنر"><label data-fa="هنر" data-en="Art">هنر</label></div>
+<div class="interest"><input type="checkbox" value="فناوری"><label data-fa="فناوری" data-en="Technology">فناوری</label></div>
+<div class="interest"><input type="checkbox" value="آموزش"><label data-fa="آموزش" data-en="Learning">آموزش</label></div>
+</div>
+
+<label data-fa="مهارت‌ها و تجربیات من" data-en="My Skills & Experience">مهارت‌ها و تجربیات من</label>
+<textarea id="skills" placeholder="چه مهارت‌ها یا تجربه‌هایی داری؟"></textarea>
+
+<label data-fa="درباره من" data-en="About Me">درباره من</label>
+<textarea id="about" placeholder="کمی درباره خودت بنویس..."></textarea>
+
+<div class="note" data-fa="🌱 این صفحه فعلاً برای تکمیل و پیش‌نمایش پروفایل است. ذخیره امن اطلاعات و ساخت حساب کاربری را پس از اتصال پایگاه داده فعال می‌کنیم." data-en="🌱 This page currently provides a profile preview. Secure account creation and data storage will be enabled after database integration.">
+🌱 این صفحه فعلاً برای تکمیل و پیش‌نمایش پروفایل است. ذخیره امن اطلاعات و ساخت حساب کاربری را پس از اتصال پایگاه داده فعال می‌کنیم.
+</div>
+
+<button class="action" type="button" onclick="previewProfile()" data-fa="مشاهده پیش‌نمایش پروفایل" data-en="Preview My Profile">مشاهده پیش‌نمایش پروفایل</button>
+</form>
+
+<div class="preview" id="preview">
+<h3 id="previewName"></h3>
+<p id="previewCountry"></p>
+<p id="previewRole"></p>
+<p id="previewInterests"></p>
+<p id="previewSkills"></p>
+<p id="previewAbout"></p>
+</div>
+</div>
+</main>
+
+<footer>© 2026 Second Chapter 50 Plus</footer>
+
+<script>
+let lang='fa';
+
+function toggleLang(){
+lang=lang==='fa'?'en':'fa';
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==='fa'?'rtl':'ltr';
+document.getElementById('langBtn').textContent=lang==='fa'?'EN':'FA';
+document.querySelectorAll('[data-fa]').forEach(el=>{
+el.textContent=el.getAttribute('data-'+lang);
+});
+}
+
+function previewProfile(){
+const name=document.getElementById('name').value.trim();
+if(!name){
+alert(lang==='fa'?'لطفاً نام خود را وارد کنید.':'Please enter your name.');
+return;
+}
+const role=document.querySelector('input[name="role"]:checked').value;
+const interests=[...document.querySelectorAll('.interest input:checked')].map(x=>x.value).join('، ');
+document.getElementById('previewName').textContent=name;
+document.getElementById('previewCountry').textContent=document.getElementById('country').value;
+document.getElementById('previewRole').textContent=role;
+document.getElementById('previewInterests').textContent=interests;
+document.getElementById('previewSkills').textContent=document.getElementById('skills').value;
+document.getElementById('previewAbout').textContent=document.getElementById('about').value;
+document.getElementById('preview').style.display='block';
+}
+</script>
+</body>
+</html>
