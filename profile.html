@@ -5,19 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#315b45">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>My Profile | Second Chapter 50 Plus</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f5f4ec;color:#293d30;font-family:Tahoma,Arial;line-height:1.9}
-header{background:#315b45;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:19px;font-weight:bold}
-.logo small{display:block;font-size:10px;letter-spacing:2px}
-button{cursor:pointer;font:inherit}
+header{background:#315b45;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:19px;font-weight:bold}.logo small{display:block;font-size:10px;letter-spacing:2px}
+button,a{cursor:pointer;font:inherit}a{color:#315b45}
 .lang{background:transparent;color:white;border:1px solid white;border-radius:20px;padding:6px 15px}
-.container{max-width:760px;margin:30px auto;padding:0 16px}
-.intro{text-align:center;margin-bottom:25px}
-.intro h1{color:#315b45;font-size:28px}
-.intro p{color:#758278}
+.container{max-width:900px;margin:30px auto;padding:0 16px}
+.intro{text-align:center;margin-bottom:25px}.intro h1{color:#315b45;font-size:28px}.intro p{color:#758278}
 .panel{background:white;border-radius:20px;padding:25px;box-shadow:0 5px 25px #263b3010;margin-bottom:20px}
 h2{font-size:19px;color:#315b45}
 label{display:block;font-weight:bold;margin:13px 0 6px}
@@ -32,116 +31,127 @@ textarea{min-height:100px;resize:vertical}
 .secondary{background:#eaf0e5;color:#315b45;border:0;border-radius:25px;padding:10px 20px;width:100%;margin-top:10px}
 .note{background:#eaf0e5;border-radius:12px;padding:13px;font-size:13px;margin-top:18px}
 .status{padding:12px;border-radius:10px;margin:12px 0;font-size:14px;display:none;overflow-wrap:anywhere}
-.ok{display:block;background:#e6f3e7;color:#245b35}
-.err{display:block;background:#fbe9e7;color:#9b3028}
+.ok{display:block;background:#e6f3e7;color:#245b35}.err{display:block;background:#fbe9e7;color:#9b3028}
 .preview{display:none;background:#eaf0e5;border-radius:16px;padding:20px;margin-top:20px;overflow-wrap:anywhere}
-.avatar{text-align:center;margin-bottom:20px}
-.avatar-circle{width:90px;height:90px;background:#e5ecdf;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:40px}
+.avatar{text-align:center;margin-bottom:20px}.avatar-circle{width:90px;height:90px;background:#e5ecdf;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:40px}
+.content-intro{color:#758278;font-size:14px}
+.post-card{border:1px solid #e2e8df;border-radius:15px;padding:18px;margin:14px 0;background:#fff}
+.post-card h3{margin:0 0 8px;color:#315b45;font-size:18px}
+.post-meta{font-size:12px;color:#758278;margin-bottom:10px}
+.post-body{white-space:pre-wrap;overflow-wrap:anywhere}
+.post-category{display:inline-block;background:#eaf0e5;color:#315b45;border-radius:20px;padding:2px 10px;font-size:12px;margin-bottom:8px}
+.post-actions{display:flex;gap:8px;margin-top:12px}
+.post-actions button{border:0;border-radius:18px;padding:6px 14px;background:#eaf0e5;color:#315b45}
+.post-actions .delete{background:#fbe9e7;color:#9b3028}
+.empty{background:#f7f8f3;border-radius:12px;padding:18px;text-align:center;color:#758278}
+.admin-tag{display:inline-block;background:#eaf0e5;color:#315b45;border-radius:20px;padding:3px 12px;font-size:12px}
 footer{text-align:center;color:#758278;padding:25px;font-size:12px}
-#accountPanel{display:none}
-#profilePanel{display:none}
-@media(max-width:550px){.grid{grid-template-columns:1fr}.roles,.interests{grid-template-columns:1fr 1fr}.panel{padding:18px}}
+#accountPanel,#profilePanel,#contentPanel,#adminPanel{display:none}
+@media(max-width:550px){.grid{grid-template-columns:1fr}.roles,.interests{grid-template-columns:1fr 1fr}.panel{padding:18px}.post-actions{flex-wrap:wrap}}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">Second Chapter
-<small>50 PLUS COMMUNITY</small></div>
-<button class="lang" onclick="toggleLang()" id="langBtn">EN</button>
+  <div class="logo">Second Chapter<small>50 PLUS COMMUNITY</small></div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <a href="index.html" style="color:white;text-decoration:none" data-fa="صفحه اصلی" data-en="Home">صفحه اصلی</a>
+    <button class="lang" onclick="toggleLang()" id="langBtn">EN</button>
+  </div>
 </header>
 
 <main class="container">
 <div class="intro">
-<h1 data-fa="پروفایل شخصی من" data-en="My Personal Profile">پروفایل شخصی من</h1>
-<p data-fa="خودت را معرفی کن؛ شاید دوستی تازه در انتظارت باشد."
-data-en="Introduce yourself. A new friendship may be waiting.">
-خودت را معرفی کن؛ شاید دوستی تازه در انتظارت باشد.
-</p>
+  <h1 data-fa="پروفایل شخصی من" data-en="My Personal Profile">پروفایل شخصی من</h1>
+  <p data-fa="خودت را معرفی کن؛ شاید دوستی تازه در انتظارت باشد." data-en="Introduce yourself. A new friendship may be waiting.">خودت را معرفی کن؛ شاید دوستی تازه در انتظارت باشد.</p>
 </div>
 
 <section class="panel" id="authPanel">
-<h2 data-fa="حساب کاربری" data-en="Your Account">حساب کاربری</h2>
-
-<label data-fa="ایمیل" data-en="Email">ایمیل</label>
-<input id="email" type="email" autocomplete="email" required placeholder="name@example.com">
-
-<label data-fa="رمز عبور" data-en="Password">رمز عبور</label>
-<input id="password" type="password" autocomplete="current-password" required minlength="6">
-
-<button class="action" onclick="signUp()" data-fa="ایجاد حساب کاربری" data-en="Create Account">ایجاد حساب کاربری</button>
-<button class="secondary" onclick="signIn()" data-fa="ورود به حساب" data-en="Sign In">ورود به حساب</button>
-
-<div id="authStatus" class="status" role="status"></div>
-
-<div class="note" data-fa="برای ساخت حساب، ایمیل معتبر و رمز عبور حداقل ۶ کاراکتری وارد کن. اگر تأیید ایمیل فعال باشد، باید ابتدا ایمیلت را تأیید کنی."
-data-en="Enter a valid email and a password of at least 6 characters. If email confirmation is enabled, verify your email first.">
-برای ساخت حساب، ایمیل معتبر و رمز عبور حداقل ۶ کاراکتری وارد کن. اگر تأیید ایمیل فعال باشد، باید ابتدا ایمیلت را تأیید کنی.
-</div>
+  <h2 data-fa="حساب کاربری" data-en="Your Account">حساب کاربری</h2>
+  <label data-fa="ایمیل" data-en="Email">ایمیل</label>
+  <input id="email" type="email" autocomplete="email" required placeholder="name@example.com">
+  <label data-fa="رمز عبور" data-en="Password">رمز عبور</label>
+  <input id="password" type="password" autocomplete="current-password" required minlength="6">
+  <button class="action" onclick="signUp()" data-fa="ایجاد حساب کاربری" data-en="Create Account">ایجاد حساب کاربری</button>
+  <button class="secondary" onclick="signIn()" data-fa="ورود به حساب" data-en="Sign In">ورود به حساب</button>
+  <div id="authStatus" class="status" role="status"></div>
+  <div class="note" data-fa="برای ساخت حساب، ایمیل معتبر و رمز عبور حداقل ۶ کاراکتری وارد کن." data-en="Enter a valid email and a password of at least 6 characters.">برای ساخت حساب، ایمیل معتبر و رمز عبور حداقل ۶ کاراکتری وارد کن.</div>
 </section>
 
 <section class="panel" id="accountPanel">
-<p id="signedInEmail"></p>
-<button class="secondary" onclick="signOut()" data-fa="خروج از حساب" data-en="Sign Out">خروج از حساب</button>
+  <p id="signedInEmail"></p>
+  <span id="adminBadge" class="admin-tag" hidden data-fa="مدیر اصلی" data-en="Main Administrator">مدیر اصلی</span>
+  <button class="secondary" onclick="signOut()" data-fa="خروج از حساب" data-en="Sign Out">خروج از حساب</button>
 </section>
 
 <section class="panel" id="profilePanel">
-<div class="avatar">
-<div class="avatar-circle">🌿</div>
-<p data-fa="عکس پروفایل در مرحله بعد اضافه می‌شود"
-data-en="Profile photo will be added later">
-عکس پروفایل در مرحله بعد اضافه می‌شود
-</p>
-</div>
+  <div class="avatar"><div class="avatar-circle">🌿</div>
+    <p data-fa="عکس پروفایل در مرحله بعد اضافه می‌شود" data-en="Profile photo will be added later">عکس پروفایل در مرحله بعد اضافه می‌شود</p>
+  </div>
+  <form id="profileForm">
+    <div class="grid">
+      <div><label data-fa="نام و نام خانوادگی" data-en="Full Name">نام و نام خانوادگی</label><input id="name" required maxlength="100"></div>
+      <div><label data-fa="کشور محل زندگی" data-en="Country">کشور محل زندگی</label><input id="country" maxlength="100"></div>
+    </div>
+    <label data-fa="نوع حضور در جامعه" data-en="Community Role">نوع حضور در جامعه</label>
+    <div class="roles">
+      <div class="role"><input type="radio" name="role" value="member" checked><label data-fa="عضو" data-en="Member">عضو</label></div>
+      <div class="role"><input type="radio" name="role" value="guest"><label data-fa="مهمان" data-en="Guest">مهمان</label></div>
+      <div class="role"><input type="radio" name="role" value="volunteer"><label data-fa="داوطلب" data-en="Volunteer">داوطلب</label></div>
+    </div>
+    <label data-fa="علایق من" data-en="My Interests">علایق من</label>
+    <div class="interests">
+      <div class="interest"><input type="checkbox" value="طبیعت و باغبانی"><label data-fa="طبیعت و باغبانی" data-en="Nature & Gardening">طبیعت و باغبانی</label></div>
+      <div class="interest"><input type="checkbox" value="سفر"><label data-fa="سفر" data-en="Travel">سفر</label></div>
+      <div class="interest"><input type="checkbox" value="ورزش"><label data-fa="ورزش" data-en="Sports">ورزش</label></div>
+      <div class="interest"><input type="checkbox" value="هنر"><label data-fa="هنر" data-en="Art">هنر</label></div>
+      <div class="interest"><input type="checkbox" value="فناوری"><label data-fa="فناوری" data-en="Technology">فناوری</label></div>
+      <div class="interest"><input type="checkbox" value="آموزش"><label data-fa="آموزش" data-en="Learning">آموزش</label></div>
+    </div>
+    <label data-fa="مهارت‌ها و تجربیات من" data-en="My Skills & Experience">مهارت‌ها و تجربیات من</label>
+    <textarea id="skills" maxlength="3000"></textarea>
+    <label data-fa="درباره من" data-en="About Me">درباره من</label>
+    <textarea id="about" maxlength="3000"></textarea>
+    <button class="action" type="submit" data-fa="ذخیره پروفایل" data-en="Save Profile">ذخیره پروفایل</button>
+  </form>
+  <div id="profileStatus" class="status" role="status"></div>
+  <div class="preview" id="preview">
+    <h3 id="previewName"></h3><p id="previewCountry"></p><p id="previewRole"></p>
+    <p id="previewInterests"></p><p id="previewSkills"></p><p id="previewAbout"></p>
+  </div>
+</section>
 
-<form id="profileForm">
-<div class="grid">
-<div>
-<label data-fa="نام و نام خانوادگی" data-en="Full Name">نام و نام خانوادگی</label>
-<input id="name" required maxlength="100">
-</div>
-<div>
-<label data-fa="کشور محل زندگی" data-en="Country">کشور محل زندگی</label>
-<input id="country" maxlength="100">
-</div>
-</div>
+<section class="panel" id="contentPanel">
+  <h2 data-fa="مطالب و اطلاعیه‌های جامعه" data-en="Community Posts & Announcements">مطالب و اطلاعیه‌های جامعه</h2>
+  <p class="content-intro" data-fa="در این بخش، خبرها، برنامه‌ها، سفرها و مطالب آموزشی منتشرشده را دنبال کن." data-en="Follow community news, events, trips and learning updates here.">در این بخش، خبرها، برنامه‌ها، سفرها و مطالب آموزشی منتشرشده را دنبال کن.</p>
+  <div id="postsStatus" class="status" role="status"></div>
+  <div id="postsList"><div class="empty" data-fa="در حال دریافت مطالب..." data-en="Loading posts...">در حال دریافت مطالب...</div></div>
+</section>
 
-<label data-fa="نوع حضور در جامعه" data-en="Community Role">نوع حضور در جامعه</label>
-<div class="roles">
-<div class="role"><input type="radio" name="role" value="member" checked><label data-fa="عضو" data-en="Member">عضو</label></div>
-<div class="role"><input type="radio" name="role" value="guest"><label data-fa="مهمان" data-en="Guest">مهمان</label></div>
-<div class="role"><input type="radio" name="role" value="volunteer"><label data-fa="داوطلب" data-en="Volunteer">داوطلب</label></div>
-</div>
-
-<label data-fa="علایق من" data-en="My Interests">علایق من</label>
-<div class="interests">
-<div class="interest"><input type="checkbox" value="طبیعت و باغبانی"><label data-fa="طبیعت و باغبانی" data-en="Nature & Gardening">طبیعت و باغبانی</label></div>
-<div class="interest"><input type="checkbox" value="سفر"><label data-fa="سفر" data-en="Travel">سفر</label></div>
-<div class="interest"><input type="checkbox" value="ورزش"><label data-fa="ورزش" data-en="Sports">ورزش</label></div>
-<div class="interest"><input type="checkbox" value="هنر"><label data-fa="هنر" data-en="Art">هنر</label></div>
-<div class="interest"><input type="checkbox" value="فناوری"><label data-fa="فناوری" data-en="Technology">فناوری</label></div>
-<div class="interest"><input type="checkbox" value="آموزش"><label data-fa="آموزش" data-en="Learning">آموزش</label></div>
-</div>
-
-<label data-fa="مهارت‌ها و تجربیات من" data-en="My Skills & Experience">مهارت‌ها و تجربیات من</label>
-<textarea id="skills" maxlength="3000"></textarea>
-
-<label data-fa="درباره من" data-en="About Me">درباره من</label>
-<textarea id="about" maxlength="3000"></textarea>
-
-<button class="action" type="submit" data-fa="ذخیره پروفایل" data-en="Save Profile">ذخیره پروفایل</button>
-</form>
-
-<div id="profileStatus" class="status" role="status"></div>
-
-<div class="preview" id="preview">
-<h3 id="previewName"></h3>
-<p id="previewCountry"></p>
-<p id="previewRole"></p>
-<p id="previewInterests"></p>
-<p id="previewSkills"></p>
-<p id="previewAbout"></p>
-</div>
+<section class="panel" id="adminPanel">
+  <h2 data-fa="پنل مدیریت مطالب" data-en="Content Administration">پنل مدیریت مطالب</h2>
+  <p class="content-intro" data-fa="این بخش فقط برای مدیر اصلی نمایش داده می‌شود. مطالب پس از انتشار برای کاربران قابل مشاهده خواهند بود." data-en="Only the main administrator can see this panel. Published posts become visible to users.">این بخش فقط برای مدیر اصلی نمایش داده می‌شود. مطالب پس از انتشار برای کاربران قابل مشاهده خواهند بود.</p>
+  <form id="postForm">
+    <input type="hidden" id="postId">
+    <label data-fa="عنوان مطلب" data-en="Post Title">عنوان مطلب</label>
+    <input id="postTitle" maxlength="180" required>
+    <label data-fa="دسته‌بندی" data-en="Category">دسته‌بندی</label>
+    <select id="postCategory">
+      <option value="announcement" data-fa="اطلاعیه" data-en="Announcement">اطلاعیه</option>
+      <option value="event" data-fa="رویداد و برنامه" data-en="Events">رویداد و برنامه</option>
+      <option value="travel" data-fa="سفر و گردش" data-en="Trips">سفر و گردش</option>
+      <option value="learning" data-fa="آموزش و مهارت" data-en="Learning">آموزش و مهارت</option>
+      <option value="community" data-fa="اخبار جامعه" data-en="Community News">اخبار جامعه</option>
+    </select>
+    <label data-fa="متن مطلب" data-en="Post Content">متن مطلب</label>
+    <textarea id="postBody" maxlength="12000" required></textarea>
+    <label style="display:flex;align-items:center;gap:8px;font-weight:normal">
+      <input id="postPublished" type="checkbox" checked style="width:auto">
+      <span data-fa="انتشار مطلب برای همه کاربران" data-en="Publish this post for everyone">انتشار مطلب برای همه کاربران</span>
+    </label>
+    <button class="action" type="submit" id="postSubmit" data-fa="انتشار مطلب" data-en="Publish Post">انتشار مطلب</button>
+    <button class="secondary" type="button" id="cancelEdit" onclick="resetPostForm()" hidden data-fa="لغو ویرایش" data-en="Cancel Editing">لغو ویرایش</button>
+  </form>
+  <div id="adminStatus" class="status" role="status"></div>
 </section>
 </main>
 
@@ -151,269 +161,259 @@ data-en="Profile photo will be added later">
 <script>
 const SUPABASE_URL = "https://yuhxdwigpzwxkhdggqgc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_uqObaO8-wHzqUfYQRPClmw_W9mC8LKv";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let lang = "fa";
 let currentUser = null;
+let isAdmin = false;
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-function message(id, text, type) {
-  const box = document.getElementById(id);
-  box.textContent = text;
-  box.className = "status " + type;
+function t(fa,en){return lang==="fa"?fa:en;}
+function message(id,text,type){
+  const box=document.getElementById(id);
+  box.textContent=text;
+  box.className="status "+type;
 }
-
-function clearMessage(id) {
-  const box = document.getElementById(id);
-  box.textContent = "";
-  box.className = "status";
+function clearMessage(id){
+  const box=document.getElementById(id);
+  box.textContent="";
+  box.className="status";
 }
-
-function t(fa, en) {
-  return lang === "fa" ? fa : en;
-}
-
-function toggleLang() {
-  lang = lang === "fa" ? "en" : "fa";
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
-  document.getElementById("langBtn").textContent = lang === "fa" ? "EN" : "FA";
-
-  document.querySelectorAll("[data-fa]").forEach(el => {
-    el.textContent = el.getAttribute("data-" + lang);
+function toggleLang(){
+  lang=lang==="fa"?"en":"fa";
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="fa"?"rtl":"ltr";
+  document.getElementById("langBtn").textContent=lang==="fa"?"EN":"FA";
+  document.querySelectorAll("[data-fa]").forEach(el=>{
+    const value=el.getAttribute("data-"+lang);
+    if(value!==null) el.textContent=value;
   });
-
-  document.getElementById("email").placeholder = "name@example.com";
-  document.getElementById("name").placeholder =
-    t("نام شما", "Your name");
-  document.getElementById("country").placeholder =
-    t("مثلاً ایران", "For example, Iran");
-  document.getElementById("skills").placeholder =
-    t("چه مهارت‌ها یا تجربه‌هایی داری؟", "What skills or experience do you have?");
-  document.getElementById("about").placeholder =
-    t("کمی درباره خودت بنویس...", "Tell us a little about yourself...");
 }
-
-function showAccount(user) {
-  currentUser = user;
-  document.getElementById("authPanel").style.display = "none";
-  document.getElementById("accountPanel").style.display = "block";
-  document.getElementById("profilePanel").style.display = "block";
-  document.getElementById("signedInEmail").textContent =
-    t("وارد شده با: ", "Signed in as: ") + user.email;
+function showAccount(user){
+  currentUser=user;
+  document.getElementById("authPanel").style.display="none";
+  document.getElementById("accountPanel").style.display="block";
+  document.getElementById("profilePanel").style.display="block";
+  document.getElementById("contentPanel").style.display="block";
+  document.getElementById("signedInEmail").textContent=t("وارد شده با: ","Signed in as: ")+(user.email||"");
 }
-
-function showLoggedOut() {
-  currentUser = null;
-  document.getElementById("authPanel").style.display = "block";
-  document.getElementById("accountPanel").style.display = "none";
-  document.getElementById("profilePanel").style.display = "none";
-  document.getElementById("preview").style.display = "none";
+function showLoggedOut(){
+  currentUser=null;isAdmin=false;
+  document.getElementById("authPanel").style.display="block";
+  document.getElementById("accountPanel").style.display="none";
+  document.getElementById("profilePanel").style.display="none";
+  document.getElementById("contentPanel").style.display="none";
+  document.getElementById("adminPanel").style.display="none";
+  document.getElementById("adminBadge").hidden=true;
+  document.getElementById("preview").style.display="none";
 }
-
-async function signUp() {
+async function signUp(){
   clearMessage("authStatus");
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!email || password.length < 6) {
-    message("authStatus",
-      t("ایمیل معتبر و رمز عبور حداقل ۶ کاراکتری وارد کن.",
-        "Enter a valid email and a password of at least 6 characters."),
-      "err");
-    return;
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+  if(!email||password.length<6){
+    message("authStatus",t("ایمیل معتبر و رمز عبور حداقل ۶ کاراکتری وارد کن.","Enter a valid email and a password of at least 6 characters."),"err");return;
   }
-
-  try {
-    const { data, error } = await db.auth.signUp({ email, password });
-    if (error) throw error;
-
-    if (data.session && data.user) {
-      showAccount(data.user);
-      await loadProfile();
-      message("authStatus",
-        t("حساب ساخته شد. حالا پروفایلت را تکمیل کن.",
-          "Account created. You can now complete your profile."),
-        "ok");
-    } else {
-      message("authStatus",
-        t("ثبت‌نام انجام شد. ایمیلت را بررسی و در صورت دریافت لینک، آن را تأیید کن. سپس با ایمیل و رمز عبور وارد شو.",
-          "Sign-up started. Check your email and confirm it if requested, then sign in with your email and password."),
-        "ok");
+  try{
+    const {data,error}=await db.auth.signUp({email,password});
+    if(error)throw error;
+    if(data.session&&data.user){
+      showAccount(data.user);await checkAdmin();await loadProfile();await loadPosts();
+      message("authStatus",t("حساب ساخته شد. حالا پروفایلت را تکمیل کن.","Account created. Complete your profile."),"ok");
+    }else{
+      message("authStatus",t("ثبت‌نام انجام شد. اگر ایمیل تأیید دریافت کردی، آن را تأیید کن و سپس وارد شو.","Sign-up started. Confirm your email if requested, then sign in."),"ok");
     }
-  } catch (error) {
-    message("authStatus", error.message, "err");
-  }
+  }catch(error){message("authStatus",error.message,"err");}
 }
-
-async function signIn() {
+async function signIn(){
   clearMessage("authStatus");
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!email || !password) {
-    message("authStatus",
-      t("ایمیل و رمز عبور را وارد کن.", "Enter your email and password."),
-      "err");
-    return;
-  }
-
-  try {
-    const { data, error } = await db.auth.signInWithPassword({ email, password });
-    if (error) throw error;
-
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+  if(!email||!password){message("authStatus",t("ایمیل و رمز عبور را وارد کن.","Enter your email and password."),"err");return;}
+  try{
+    const {data,error}=await db.auth.signInWithPassword({email,password});
+    if(error)throw error;
     showAccount(data.user);
+    await checkAdmin();
     await loadProfile();
-    message("authStatus",
-      t("با موفقیت وارد شدی.", "You are signed in successfully."),
-      "ok");
-  } catch (error) {
-    message("authStatus", error.message, "err");
-  }
+    await loadPosts();
+    message("authStatus",t("با موفقیت وارد شدی.","You are signed in successfully."),"ok");
+  }catch(error){message("authStatus",error.message,"err");}
 }
-
-async function signOut() {
-  const { error } = await db.auth.signOut();
-  if (error) {
-    message("profileStatus", error.message, "err");
-    return;
-  }
+async function signOut(){
+  const {error}=await db.auth.signOut();
+  if(error){message("profileStatus",error.message,"err");return;}
   showLoggedOut();
-  message("authStatus",
-    t("از حساب خارج شدی.", "You have signed out."),
-    "ok");
+  message("authStatus",t("از حساب خارج شدی.","You have signed out."),"ok");
 }
-
-function getRoleLabel(role) {
-  const labels = {
-    member: t("عضو", "Member"),
-    guest: t("مهمان", "Guest"),
-    volunteer: t("داوطلب", "Volunteer")
-  };
-  return labels[role] || role;
+function getRoleLabel(role){
+  const labels={member:t("عضو","Member"),guest:t("مهمان","Guest"),volunteer:t("داوطلب","Volunteer")};
+  return labels[role]||role||"";
 }
-
-async function loadProfile() {
-  if (!currentUser) return;
-
-  try {
-    const { data, error } = await db
-      .from("profiles")
-      .select("*")
-      .eq("id", currentUser.id)
-      .maybeSingle();
-
-    if (error) throw error;
-
-    if (!data) return;
-
-    document.getElementById("name").value = data.name || "";
-    document.getElementById("country").value = data.country || "";
-    document.getElementById("skills").value = data.skills || "";
-    document.getElementById("about").value = data.about || "";
-
-    document.querySelectorAll('input[name="role"]').forEach(input => {
-      input.checked = input.value === data.role;
-    });
-
-    document.querySelectorAll(".interest input").forEach(input => {
-      input.checked = (data.interests || []).includes(input.value);
-    });
-
+async function checkAdmin(){
+  isAdmin=false;
+  document.getElementById("adminPanel").style.display="none";
+  document.getElementById("adminBadge").hidden=true;
+  if(!currentUser)return;
+  try{
+    const {data,error}=await db.from("admin_users").select("user_id").eq("user_id",currentUser.id).maybeSingle();
+    if(error)throw error;
+    isAdmin=!!data;
+    if(isAdmin){
+      document.getElementById("adminPanel").style.display="block";
+      document.getElementById("adminBadge").hidden=false;
+    }
+  }catch(error){
+    message("adminStatus",t("بررسی دسترسی مدیر انجام نشد: ","Could not verify administrator access: ")+error.message,"err");
+  }
+}
+async function loadProfile(){
+  if(!currentUser)return;
+  try{
+    const {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
+    if(error)throw error;
+    if(!data)return;
+    document.getElementById("name").value=data.name||"";
+    document.getElementById("country").value=data.country||"";
+    document.getElementById("skills").value=data.skills||"";
+    document.getElementById("about").value=data.about||"";
+    document.querySelectorAll('input[name="role"]').forEach(input=>input.checked=input.value===data.role);
+    document.querySelectorAll(".interest input").forEach(input=>input.checked=(data.interests||[]).includes(input.value));
     renderPreview(data);
-  } catch (error) {
-    message("profileStatus", error.message, "err");
-  }
+  }catch(error){message("profileStatus",error.message,"err");}
 }
-
-function renderPreview(data) {
-  document.getElementById("previewName").textContent = data.name || "";
-  document.getElementById("previewCountry").textContent =
-    data.country ? t("کشور: ", "Country: ") + data.country : "";
-  document.getElementById("previewRole").textContent =
-    t("نوع حضور: ", "Role: ") + getRoleLabel(data.role);
-  document.getElementById("previewInterests").textContent =
-    t("علایق: ", "Interests: ") + (data.interests || []).join("، ");
-  document.getElementById("previewSkills").textContent =
-    data.skills ? t("مهارت‌ها: ", "Skills: ") + data.skills : "";
-  document.getElementById("previewAbout").textContent =
-    data.about ? t("درباره من: ", "About me: ") + data.about : "";
-  document.getElementById("preview").style.display = "block";
+function renderPreview(data){
+  document.getElementById("previewName").textContent=data.name||"";
+  document.getElementById("previewCountry").textContent=data.country?t("کشور: ","Country: ")+data.country:"";
+  document.getElementById("previewRole").textContent=t("نوع حضور: ","Role: ")+getRoleLabel(data.role);
+  document.getElementById("previewInterests").textContent=t("علایق: ","Interests: ")+(data.interests||[]).join("، ");
+  document.getElementById("previewSkills").textContent=data.skills?t("مهارت‌ها: ","Skills: ")+data.skills:"";
+  document.getElementById("previewAbout").textContent=data.about?t("درباره من: ","About me: ")+data.about:"";
+  document.getElementById("preview").style.display="block";
 }
-
-document.getElementById("profileForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  clearMessage("profileStatus");
-
-  if (!currentUser) {
-    message("profileStatus",
-      t("ابتدا وارد حساب کاربری شو.", "Please sign in first."),
-      "err");
-    return;
-  }
-
-  const name = document.getElementById("name").value.trim();
-  if (!name) {
-    message("profileStatus",
-      t("نام و نام خانوادگی را وارد کن.", "Please enter your full name."),
-      "err");
-    return;
-  }
-
-  const profile = {
-    id: currentUser.id,
-    name,
-    country: document.getElementById("country").value.trim(),
-    role: document.querySelector('input[name="role"]:checked').value,
-    interests: [...document.querySelectorAll(".interest input:checked")].map(x => x.value),
-    skills: document.getElementById("skills").value.trim(),
-    about: document.getElementById("about").value.trim(),
-    updated_at: new Date().toISOString()
+document.getElementById("profileForm").addEventListener("submit",async event=>{
+  event.preventDefault();clearMessage("profileStatus");
+  if(!currentUser){message("profileStatus",t("ابتدا وارد حساب کاربری شو.","Please sign in first."),"err");return;}
+  const name=document.getElementById("name").value.trim();
+  if(!name){message("profileStatus",t("نام و نام خانوادگی را وارد کن.","Please enter your full name."),"err");return;}
+  const profile={
+    id:currentUser.id,name,
+    country:document.getElementById("country").value.trim(),
+    role:document.querySelector('input[name="role"]:checked').value,
+    interests:[...document.querySelectorAll(".interest input:checked")].map(x=>x.value),
+    skills:document.getElementById("skills").value.trim(),
+    about:document.getElementById("about").value.trim(),
+    updated_at:new Date().toISOString()
   };
-
-  try {
-    const { error } = await db
-      .from("profiles")
-      .upsert(profile, { onConflict: "id" });
-
-    if (error) throw error;
-
+  try{
+    const {error}=await db.from("profiles").upsert(profile,{onConflict:"id"});
+    if(error)throw error;
     renderPreview(profile);
-    message("profileStatus",
-      t("پروفایل با موفقیت در حساب کاربری‌ات ذخیره شد.",
-        "Your profile has been saved successfully."),
-      "ok");
-  } catch (error) {
-    message("profileStatus", error.message, "err");
-  }
+    message("profileStatus",t("پروفایل با موفقیت ذخیره شد.","Your profile has been saved successfully."),"ok");
+  }catch(error){message("profileStatus",error.message,"err");}
 });
 
-async function initialize() {
-  const { data, error } = await db.auth.getSession();
-
-  if (error) {
-    message("authStatus", error.message, "err");
-    return;
-  }
-
-  if (data.session?.user) {
-    showAccount(data.session.user);
-    await loadProfile();
-  } else {
-    showLoggedOut();
-  }
-
-  db.auth.onAuthStateChange((event, session) => {
-    if (event === "SIGNED_OUT") {
-      showLoggedOut();
-    } else if (session?.user) {
-      showAccount(session.user);
+const categoryLabels={
+  announcement:["اطلاعیه","Announcement"],
+  event:["رویداد و برنامه","Events"],
+  travel:["سفر و گردش","Trips"],
+  learning:["آموزش و مهارت","Learning"],
+  community:["اخبار جامعه","Community News"]
+};
+async function loadPosts(){
+  const list=document.getElementById("postsList");
+  list.innerHTML="";
+  try{
+    const {data,error}=await db.from("posts").select("*").order("created_at",{ascending:false});
+    if(error)throw error;
+    if(!data||data.length===0){
+      const empty=document.createElement("div");empty.className="empty";
+      empty.textContent=t("هنوز مطلبی منتشر نشده است. به‌زودی خبرها و برنامه‌های جامعه در این بخش قرار می‌گیرند.","No posts have been published yet. News and community updates will appear here.");
+      list.appendChild(empty);return;
     }
+    data.forEach(post=>{
+      const card=document.createElement("article");card.className="post-card";
+      const cat=document.createElement("div");cat.className="post-category";
+      const pair=categoryLabels[post.category]||[post.category,post.category];
+      cat.textContent=pair[lang==="fa"?0:1];
+      const title=document.createElement("h3");title.textContent=post.title;
+      const meta=document.createElement("div");meta.className="post-meta";
+      const date=new Date(post.created_at);
+      meta.textContent=(post.published?t("منتشرشده","Published"):t("پیش‌نویس (فقط مدیر)","Draft (admin only)"))+" · "+date.toLocaleDateString(lang==="fa"?"fa-IR":"en-US");
+      const body=document.createElement("div");body.className="post-body";body.textContent=post.body;
+      card.append(cat,title,meta,body);
+      if(isAdmin){
+        const actions=document.createElement("div");actions.className="post-actions";
+        const edit=document.createElement("button");edit.textContent=t("ویرایش","Edit");edit.addEventListener("click",()=>editPost(post));
+        const del=document.createElement("button");del.className="delete";del.textContent=t("حذف","Delete");del.addEventListener("click",()=>deletePost(post.id));
+        actions.append(edit,del);card.appendChild(actions);
+      }
+      list.appendChild(card);
+    });
+  }catch(error){
+    list.innerHTML="";
+    message("postsStatus",t("دریافت مطالب با خطا روبه‌رو شد: ","Could not load posts: ")+error.message,"err");
+  }
+}
+function resetPostForm(){
+  document.getElementById("postForm").reset();
+  document.getElementById("postId").value="";
+  document.getElementById("postPublished").checked=true;
+  document.getElementById("postSubmit").textContent=t("انتشار مطلب","Publish Post");
+  document.getElementById("cancelEdit").hidden=true;
+}
+function editPost(post){
+  if(!isAdmin)return;
+  document.getElementById("postId").value=post.id;
+  document.getElementById("postTitle").value=post.title||"";
+  document.getElementById("postCategory").value=post.category||"announcement";
+  document.getElementById("postBody").value=post.body||"";
+  document.getElementById("postPublished").checked=!!post.published;
+  document.getElementById("postSubmit").textContent=t("ذخیره تغییرات","Save Changes");
+  document.getElementById("cancelEdit").hidden=false;
+  document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("postForm").addEventListener("submit",async event=>{
+  event.preventDefault();clearMessage("adminStatus");
+  if(!currentUser||!isAdmin){message("adminStatus",t("دسترسی مدیریت مجاز نیست.","Administrator access denied."),"err");return;}
+  const id=document.getElementById("postId").value;
+  const post={
+    title:document.getElementById("postTitle").value.trim(),
+    category:document.getElementById("postCategory").value,
+    body:document.getElementById("postBody").value.trim(),
+    published:document.getElementById("postPublished").checked,
+    author_id:currentUser.id,
+    updated_at:new Date().toISOString()
+  };
+  if(!post.title||!post.body){message("adminStatus",t("عنوان و متن مطلب را وارد کن.","Enter a title and post content."),"err");return;}
+  try{
+    let result;
+    if(id) result=await db.from("posts").update(post).eq("id",id);
+    else result=await db.from("posts").insert(post);
+    if(result.error)throw result.error;
+    resetPostForm();await loadPosts();
+    message("adminStatus",t("مطلب با موفقیت ذخیره شد.","Post saved successfully."),"ok");
+  }catch(error){message("adminStatus",error.message,"err");}
+});
+async function deletePost(id){
+  if(!isAdmin||!confirm(t("این مطلب حذف شود؟","Delete this post?")))return;
+  try{
+    const {error}=await db.from("posts").delete().eq("id",id);
+    if(error)throw error;
+    await loadPosts();
+    message("adminStatus",t("مطلب حذف شد.","Post deleted."),"ok");
+  }catch(error){message("adminStatus",error.message,"err");}
+}
+async function initialize(){
+  const {data,error}=await db.auth.getSession();
+  if(error){message("authStatus",error.message,"err");return;}
+  if(data.session&&data.session.user){
+    showAccount(data.session.user);
+    await checkAdmin();await loadProfile();await loadPosts();
+  }else showLoggedOut();
+  db.auth.onAuthStateChange((event,session)=>{
+    if(event==="SIGNED_OUT")showLoggedOut();
   });
 }
-
 initialize();
 </script>
 </body>
