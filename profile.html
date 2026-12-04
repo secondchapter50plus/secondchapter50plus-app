@@ -250,20 +250,40 @@ function getRoleLabel(role){
   return labels[role]||role||"";
 }
 async function checkAdmin(){
-  isAdmin=false;
-  document.getElementById("adminPanel").style.display="none";
-  document.getElementById("adminBadge").hidden=true;
-  if(!currentUser)return;
-  try{
-    const {data,error}=await db.from("admin_users").select("user_id").eq("user_id",currentUser.id).maybeSingle();
-    if(error)throw error;
-    isAdmin=!!data;
-    if(isAdmin){
-      document.getElementById("adminPanel").style.display="block";
-      document.getElementById("adminBadge").hidden=false;
+  isAdmin = false;
+
+  const panel = document.getElementById("adminPanel");
+  const badge = document.getElementById("adminBadge");
+  const account = document.getElementById("accountPanel");
+
+  panel.style.display = "none";
+  badge.hidden = true;
+
+  if (!currentUser) return;
+
+  try {
+    const { data, error } = await db
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id", currentUser.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    isAdmin = !!data;
+
+    if (isAdmin) {
+      account.after(panel);
+      panel.style.setProperty("display", "block", "important");
+      badge.hidden = false;
     }
-  }catch(error){
-    message("adminStatus",t("بررسی دسترسی مدیر انجام نشد: ","Could not verify administrator access: ")+error.message,"err");
+
+  } catch (error) {
+    message(
+      "adminStatus",
+      t("بررسی دسترسی مدیر انجام نشد: ", "Could not verify administrator access: ") + error.message,
+      "err"
+    );
   }
 }
 async function loadProfile(){
