@@ -250,12 +250,10 @@ function getRoleLabel(role){
   return labels[role]||role||"";
 }
 async function checkAdmin(){
-  isAdmin = false;
-
   const panel = document.getElementById("adminPanel");
   const badge = document.getElementById("adminBadge");
-  const account = document.getElementById("accountPanel");
 
+  isAdmin = false;
   panel.style.display = "none";
   badge.hidden = true;
 
@@ -270,23 +268,22 @@ async function checkAdmin(){
 
     if (error) throw error;
 
-    isAdmin = !!data;
-
-    if (isAdmin) {
-      account.after(panel);
-      panel.style.setProperty("display", "block", "important");
+    if (data) {
+      isAdmin = true;
+      panel.style.display = "block";
       badge.hidden = false;
     }
 
   } catch (error) {
     message(
       "adminStatus",
-      t("بررسی دسترسی مدیر انجام نشد: ", "Could not verify administrator access: ") + error.message,
+      "خطا در بررسی دسترسی مدیر: " + error.message,
       "err"
     );
   }
 }
-async function loadProfile(){
+
+  async function loadProfile(){
   if(!currentUser)return;
   try{
     const {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
